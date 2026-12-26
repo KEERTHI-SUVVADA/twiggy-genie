@@ -5,7 +5,7 @@ services:
     plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    dockerCommand: sh -ec 'python -m scripts.release --verify-only && exec python -m backend.serve'
+    dockerCommand: /bin/sh -c export SSL_CERT_FILE=$(python -m certifi) && python -m scripts.release --verify-only && exec python -m backend.serve
     healthCheckPath: /api/live
     autoDeployTrigger: "off"
     envVars:

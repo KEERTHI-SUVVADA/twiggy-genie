@@ -1,7 +1,7 @@
 import { Memory, Journey } from "./Personal";
 import { useEffect, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { api, type Profile } from "./api";
+import { api, waitForServer, type Profile } from "./api";
 import "./style.css";
 import Shop from "./Shop";
 import Genie from "./Genie";
@@ -62,6 +62,15 @@ function Hero() {
   );
 }
 function App() {
+  const [startup, setStartup] = useState<"waiting" | "ready" | "failed">("waiting");
+  useEffect(() => {
+    if (startup !== "waiting") return;
+    const controller = new AbortController();
+    void waitForServer(controller.signal).then((ok) => {
+      if (!controller.signal.aborted) setStartup(ok ? "ready" : "failed");
+    });
+    return () => controller.abort();
+  }, [startup]);
   const [shop, setShop] = useState(false);
   const [journey, setJourney] = useState(false);
   const [genie, setGenie] = useState(false);
@@ -124,6 +133,7 @@ function App() {
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (startup !== "ready" || busy) return;
     const form = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
@@ -472,7 +482,21 @@ function App() {
                 {notice}
               </p>
             )}
-            <button className="primary" disabled={busy || locating}>
+            {startup === "waiting" && (
+              <p role="status">
+                Connecting to Twiggy Genie. Our free server can take 30–90 seconds
+                to wake up. You can fill in this form while you wait.
+              </p>
+            )}
+            {startup === "failed" && (
+              <div role="alert">
+                We couldn’t reach Twiggy Genie. Your details are still here.{" "}
+                <button type="button" className="underline" onClick={() => setStartup("waiting")}>
+                  Retry connection
+                </button>
+              </div>
+            )}
+            <button className="primary" disabled={busy || locating || startup !== "ready"}>
               {busy
                 ? "Please wait…"
                 : session

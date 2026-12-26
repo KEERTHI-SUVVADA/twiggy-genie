@@ -2,6 +2,32 @@
 const origin = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 if (origin && !/^https:\/\/[a-zA-Z0-9.-]+(:[0-9]+)?$/.test(origin))
   throw new Error("Set VITE_API_BASE_URL to the HTTPS API origin");
+export async function waitForServer(signal: AbortSignal) {
+  for (const delay of [0, 1000, 2000]) {
+    if (delay) {
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, delay);
+        signal.addEventListener("abort", () => {
+          window.clearTimeout(timer);
+          resolve();
+        }, { once: true });
+      });
+    }
+    if (signal.aborted) return false;
+    try {
+      const response = await fetch(origin + "/api/ready", {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+        cache: "no-store",
+        redirect: "error",
+      });
+      if (response.ok && (await response.json()).ready === true) return true;
+      if (response.status < 500 && !response.ok) return false;
+    } catch {
+      if (signal.aborted) return false;
+    }
+  }
+  return false;
+}
 export async function request(path: string, options: RequestInit) {
   const timer = window.setTimeout(() => {
     waiting = true;
