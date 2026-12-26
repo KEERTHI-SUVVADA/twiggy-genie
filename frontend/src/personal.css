@@ -1,0 +1,255 @@
+.signed button:focus-visible,
+.signed summary:focus-visible,
+.signed select:focus-visible {
+  outline: 3px solid #a73b06;
+  outline-offset: 3px;
+}
+.signed .account-head {
+  gap: clamp(6px, 1.5vw, 24px);
+}
+.signed .account-head button {
+  min-height: 40px;
+}
+.voice {
+  width: 90%;
+  margin: 4px auto;
+  font-size: 0.78rem;
+  color: #73503d;
+}
+.voice > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.voice select,
+.voice button,
+.genie .read,
+.signed .heart {
+  border-radius: 14px;
+  background: #fff0df;
+  color: #913505;
+  padding: 7px 12px;
+  margin: 3px 0;
+  width: auto;
+  font-size: 0.8rem;
+  min-height: 36px;
+}
+.voice small {
+  overflow-wrap: anywhere;
+  max-height: 64px;
+  overflow: auto;
+}
+.genie .composer .mic {
+  border-radius: 50%;
+  background: #fff0df;
+  color: #963507;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.genie .composer input {
+  flex: 1;
+}
+.genie .exchange .read {
+  margin: 6px 0;
+}
+.journey {
+  width: min(1050px, 94%);
+  margin: auto;
+  padding: 28px 0 60px;
+  color: #432916;
+}
+.memory,
+.journey article {
+  border: 1px solid #f1ddc9;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px #66250008;
+  padding: clamp(16px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+.memory {
+  margin: 24px auto;
+  width: min(100%, 720px);
+}
+.memory fieldset {
+  min-width: 0;
+}
+.memory select,
+.memory input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  border: 1px solid #dfc8ba;
+  border-radius: 12px;
+  padding: 10px;
+}
+.memory label {
+  display: block;
+  margin: 14px 0;
+}
+.memory input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+  accent-color: #b84409;
+}
+.memory h3,
+.journey h3 {
+  font-weight: 750;
+  font-size: 1.13rem;
+  margin: 18px 0 10px;
+}
+.memory p,
+.journey p,
+.tracking small {
+  display: block;
+  color: #725440;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.journey button,
+.memory button,
+.tracking button {
+  padding: 10px 15px;
+  border-radius: 14px;
+  background: #fff0de;
+  color: #943605;
+  margin: 4px 5px 4px 0;
+  min-height: 44px;
+}
+.memory button[aria-pressed="true"],
+.memory button.solid,
+.journey button.solid {
+  background: #b44006;
+  color: white;
+}
+.history-grid,
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.metrics strong {
+  display: block;
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  color: #ae3905;
+}
+.journey meter {
+  width: 100%;
+  display: block;
+  height: 20px;
+}
+.journey meter::-webkit-meter-optimum-value {
+  background: #d55213;
+}
+.signed .tracking ol {
+  border-left: 2px solid #efd9bd;
+  margin: 12px 0;
+}
+.signed .tracking li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  color: #796050;
+  font-size: 0.85rem;
+}
+.signed .tracking li.reached {
+  font-weight: 650;
+  color: #286048;
+  border-left: 3px solid #31785b;
+}
+@media (max-width: 720px) {
+  .signed .account-head {
+    padding: 5px 2vw;
+    gap: 6px;
+    height: 68px;
+  }
+  .signed .account-head button {
+    font-size: 12px;
+    line-height: 1.2;
+    max-width: 21vw;
+  }
+  .signed .account-head img {
+    max-width: 32px;
+  }
+  .signed .genie {
+    height: calc(100dvh - 68px);
+  }
+  .history-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metrics {
+    gap: 5px;
+  }
+  .metrics article {
+    padding: 10px;
+    border-radius: 13px;
+    font-size: 0.8rem;
+  }
+  .signed section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .voice > div {
+    gap: 5px;
+  }
+  .voice select,
+  .voice button {
+    padding: 6px 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    color: #a62f00;
+    animation: listen 1s infinite alternate;
+  }
+  .journey button,
+  .memory button {
+    transition: background 0.15s ease;
+  }
+}
+@keyframes listen {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signed * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tracking progress {
+  display: block;
+  accent-color: #257353;
+  width: 100%;
+  height: 8px;
+}
+.signed .voice small {
+  font-size: 12px;
+}
+.signed .genie .welcome {
+  margin: 8px auto;
+}
+.signed .genie .welcome img {
+  width: 106px;
+}
+.signed .genie .welcome button {
+  padding: 12px 15px;
+}
+.signed .genie .voice button,
+.signed .genie .voice select {
+  min-height: 40px;
+}

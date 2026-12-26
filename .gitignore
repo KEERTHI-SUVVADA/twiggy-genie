@@ -1,0 +1,49 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.aws/
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+# Web and build outputs
+node_modules/
+.vite/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+# Local runtime and private traces
+*.log
+*.sqlite*
+pgdata/
+evals/raw/
+evals/live*.json
+evals/results.csv
+evals/*-scores.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+.vercel/
+.railway/
+dataset/
+*.zip
+**/restaurants.json
+**/dishes.json
+**/intents.json
+release/

@@ -1,0 +1,77 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env first}
+      POSTGRES_DB: twiggy
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy -d twiggy"]
+      interval: 3s
+      retries: 20
+      timeout: 3s
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://twiggy:${POSTGRES_PASSWORD}@db:5432/twiggy
+      JWT_SECRET: ${JWT_SECRET:?Generate .env first}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-15}
+      GEMINI_RETRIES: ${GEMINI_RETRIES:-1}
+      GENIE_TURN_SECONDS: ${GENIE_TURN_SECONDS:-35}
+      GENIE_MCP_URL: ${GENIE_MCP_URL:-http://127.0.0.1:8000/mcp}
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-localhost,localhost:*,127.0.0.1,127.0.0.1:*,[::1]:*,api:8000}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-http://localhost:6274,http://127.0.0.1:6274}
+      TOKEN_MINUTES: ${TOKEN_MINUTES:-60}
+      TRAVEL_KMH: ${TRAVEL_KMH:-25}
+      ORDER_STEP_SECONDS: ${ORDER_STEP_SECONDS:-30}
+      PYTEST_ADDOPTS: "-o cache_dir=/tmp/pytest-cache"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh","-ec","python -m scripts.release && exec uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir backend"]
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./scripts:/app/scripts:ro
+      - ./tests:/app/tests:ro
+      - ./dataset/twiggy_genie_v1/restaurants.json:/app/dataset/twiggy_genie_v1/restaurants.json:ro
+      - ./dataset/twiggy_genie_v1/dishes.json:/app/dataset/twiggy_genie_v1/dishes.json:ro
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "backend.lifecycle"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://twiggy:${POSTGRES_PASSWORD}@db:5432/twiggy
+      ORDER_STEP_SECONDS: ${ORDER_STEP_SECONDS:-30}
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app/backend:ro
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_TARGET: http://api:8000
+    volumes:
+      - ./frontend/src:/app/src:ro
+    ports: ["127.0.0.1:5173:5173"]
+volumes:
+  data:

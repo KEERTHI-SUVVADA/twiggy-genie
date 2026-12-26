@@ -1,0 +1,116 @@
+.shop {
+  max-width: 1250px;
+  margin: auto;
+  padding: 2rem 4vw;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+  gap: 2rem;
+}
+.shop article,
+.shop dialog {
+  background: white;
+  padding: 1.3rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #643b1410;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.shop h3 {
+  font-weight: 750;
+  font-size: 1.3rem;
+  margin: 1rem 0;
+}
+.shop h4 {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
+}
+.shop small {
+  color: #675d51;
+}
+.shop .pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.shop .line {
+  border-block-start: 1px solid #eee;
+  padding-block: 0.8rem;
+  margin: 0.7rem 0;
+}
+.shop .line .pair {
+  margin-bottom: 0.6rem;
+}
+.shop .pill {
+  background: #fff1e6;
+  border: 1px solid #f3c7ae;
+  border-radius: 12px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  flex-shrink: 0;
+}
+.signed .shop .filters {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr 1fr auto;
+  gap: 0.8rem;
+  align-items: end;
+  width: 100%;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+.filters label,
+.filters .primary {
+  margin: 0;
+  min-width: 0;
+}
+.shop dialog {
+  margin: auto;
+  max-width: min(92vw, 460px);
+  width: 100%;
+  color: inherit;
+  padding: 2rem;
+}
+.shop dialog::backdrop {
+  background: #24120688;
+}
+.shop summary {
+  cursor: pointer;
+  margin: 0.6rem 0;
+}
+.problem {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #ffe0ce;
+  color: #8a2105;
+  border-radius: 12px;
+  padding: 1rem;
+}
+@media (max-width: 960px) {
+  .signed .shop .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shop-grid {
+    grid-template-columns: 100%;
+  }
+  .signed .shop .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .signed header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .shop article.pair {
+    flex-wrap: wrap;
+  }
+  .shop-grid > div:first-child {
+    max-height: 60vh;
+    overflow: auto;
+  }
+}
