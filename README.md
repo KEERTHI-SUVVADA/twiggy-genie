@@ -27,6 +27,14 @@ For an approved remote PostgreSQL target, use a separate private checkout with t
 
 The private release command verifies the two file hashes, migrates and seeds. Expect 120 restaurants, 3,000 dishes and 3,133 allergen links. A second initialization should return the same counts. The hosted command uses --verify-only to check schema and counts without modifying the database. It requires no dataset files. The Docker build excludes the dataset. Local Compose mounts the two JSON files read-only. Never expose catalogue results publicly without permission.
 
+## Hosted demonstration
+
+[Open Twiggy Genie](https://twiggy-genie-c4e.pages.dev) · [Render API](https://twiggy-genie-api-babf.onrender.com) · [MCP](https://twiggy-genie-api-babf.onrender.com/mcp) · Evaluation access via POST /api/eval/token on the API host. Gemini is disabled. Use synthetic details. Independent organizer permission for hosted catalogue use remains unconfirmed.
+
+Cloudflare Pages builds main from frontend with Node 24.18.0, SKIP_DEPENDENCY_INSTALL=true, npm ci && npm run build and output dist. Set VITE_API_BASE_URL to the API origin only. Keep all credentials off Pages. Render Free uses the Docker command in render.yaml, an integrated worker and Neon with full TLS verification and required channel binding. Restrict CORS_ALLOWED_ORIGINS and MCP_ALLOWED_ORIGINS to the exact production frontend origin.
+
+Allow 30–90 seconds for idle recovery. Refresh requires login because credentials stay in memory. A new dish request while another cart awaits review can return to the existing cart. Review the cart before switching dishes. Checkout navigation requests a preview. Only explicit confirmation can place an order. Run python -m pytest tests/test_checkout_navigation.py for the preview and consent distinction.
+
 ## MCP access and testing
 
 For local testing in PowerShell, obtain a disposable bearer token in memory. Use a trusted HTTPS API origin for a hosted instance.

@@ -177,6 +177,14 @@ def consent(raw):
 
 
 def checkout_request(t):
+    # Asking to reach checkout is only a request for a fresh review.
+    if re.fullmatch(
+        r"(?:(?:please,?|let's|let’s|can we|i want to|i'm ready to|i’m ready to) )?"
+        r"(?:(?:proceed|continue|go|move|take me) to |proceed with |start |begin )?"
+        r"(?:the )?check ?out(?: now)?(?:,? please)?\??",
+        t,
+    ):
+        return True
     # A basket is the object of a purchase request, not necessarily an inspection.
     return bool(
         re.fullmatch(
